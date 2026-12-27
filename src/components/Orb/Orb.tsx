@@ -151,15 +151,17 @@ export function Orb(props: OrbProps) {
   const canInteract = isActive ? !!(adapter?.stop || onStop) : !!(adapter?.start || onStart)
   const interactive = interactiveProp && canInteract
   const clickHandler = interactive && !disabled ? toggle : undefined
+  const hasControlSlot = renderTheme || (interactive && resolvedTheme.name !== 'debug')
   const ariaLabel =
     htmlProps['aria-label'] ??
+    (hasControlSlot ? slotProps?.control?.['aria-label'] : undefined) ??
     (interactive ? `${isActive ? 'Stop' : 'Start'} voice session` : undefined)
   const controlProps = {
     ...htmlProps,
     'data-orb-ui-theme': resolvedTheme.name,
     'data-orb-ui-preset': resolvedTheme.preset,
     'data-orb-ui-state': state,
-    'aria-label': ariaLabel,
+    ...(ariaLabel !== undefined && { 'aria-label': ariaLabel }),
   }
 
   if (renderTheme) {

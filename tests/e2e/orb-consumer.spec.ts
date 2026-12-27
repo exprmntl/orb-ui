@@ -63,6 +63,7 @@ test('uses the radial phone control for adapter lifecycle', async ({ page }) => 
   await page.goto('/')
 
   const radial = page.getByTestId('interactive-radial-orb')
+  await expect(radial).toHaveAccessibleName('Toggle radial session')
   await expect(radial.locator('..').locator('canvas')).toBeVisible()
   await radial.click()
   await expect(page.getByTestId('adapter-state')).toHaveText('listening')

@@ -106,7 +106,7 @@ function App() {
         />
         <Orb
           adapter={adapter}
-          aria-label="Toggle radial session"
+          slotProps={{ control: { 'aria-label': 'Toggle radial session' } }}
           data-testid="interactive-radial-orb"
           size={160}
           theme="radial"
