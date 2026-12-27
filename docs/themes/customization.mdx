@@ -262,6 +262,10 @@ Available built-in slots:
 Repeated bars include `data-orb-ui-index`. Unsupported slots are ignored, so one provider-level
 slot object can be shared across themes.
 
+For interactive visual themes, `slotProps.control['aria-label']` overrides the generated Start or
+Stop label. An `aria-label` on `Orb` takes precedence over the slot label. For passive artwork,
+use `slotProps.root` to label the container with an appropriate role, such as `img`.
+
 Stable selectors also work for contextual CSS:
 
 ```css

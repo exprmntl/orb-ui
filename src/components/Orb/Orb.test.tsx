@@ -14,6 +14,48 @@ function createAdapter(): OrbAdapter {
 }
 
 describe('Orb accessibility', () => {
+  it.each(['bars', 'circle', 'cloud', 'radial'] as const)(
+    'uses the control slot label for the interactive %s theme',
+    (theme) => {
+      const html = renderToStaticMarkup(
+        <OrbThemeProvider slotProps={{ control: { 'aria-label': 'Talk to support' } }}>
+          <Orb adapter={createAdapter()} theme={theme} />
+        </OrbThemeProvider>,
+      )
+
+      expect(html).toMatch(/<button[^>]*aria-label="Talk to support"/)
+    },
+  )
+
+  it('prefers a direct label over the control slot label', () => {
+    const html = renderToStaticMarkup(
+      <Orb
+        adapter={createAdapter()}
+        theme="circle"
+        aria-label="Call reception"
+        slotProps={{ control: { 'aria-label': 'Talk to support' } }}
+      />,
+    )
+
+    expect(html).toContain('aria-label="Call reception"')
+  })
+
+  it('keeps the root slot label on passive artwork', () => {
+    const html = renderToStaticMarkup(
+      <Orb
+        role="img"
+        theme="bars"
+        slotProps={{
+          root: { 'aria-label': 'Listening' },
+          control: { 'aria-label': 'Talk to support' },
+        }}
+      />,
+    )
+
+    expect(html).toContain('aria-label="Listening"')
+    expect(html).not.toContain('Talk to support')
+  })
+
   it('renders clickable circle theme as a labelled button with forwarded attributes', () => {
     const html = renderToStaticMarkup(
       <Orb
